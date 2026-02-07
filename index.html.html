@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom & Billow Events</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo-text">Bloom & Billow</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <img src="logo.png" alt="Logo" class="main-logo">
+            <h1>Creating Beautiful Moments</h1><br>
+            <p>Your destination for festive elegance and event perfection.</p><br>
+            <button onclick="openBooking()" class="btn-main">Book Now</button>
+        </div>
+    </header>
+
+    <section id="services" class="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="icon">🎨</div>
+                <h3>Mehendi Art</h3>
+                <p>Bridal, Festive, and Baby Shower designs for all occasions.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">✨</div>
+                <h3>Event Décor</h3>
+                <p>Haldi, Baby Showers, and Grand Bridal Entries.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">📩</div>
+                <h3>Digital Cards</h3>
+                <p>Custom-designed digital invitations for your special day.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBooking()">&times;</span>
+            
+            <div id="formSection">
+                <h2>Book Your Event</h2>
+                <form onsubmit="handleFormSubmit(event)">
+                    <div class="input-group">
+                        <label>Write your name</label>
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Mob.no.</label>
+                        <input type="tel" placeholder="Your Mobile Number" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Send me what you want</label>
+                        <textarea placeholder="Describe your dream event..." rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Submit Request</button>
+                </form>
+            </div>
+
+            <div id="successMessage" style="display: none;">
+                <div class="success-icon">✔</div>
+                <h2>Submitted Successfully!</h2><br>
+                <p>Thank you for choosing Bloom & Billow. We will contact you shortly.</p><br>
+                <button class="btn-main" onclick="closeBooking()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <p>Contact: 9309042093 | 8080919973</p>
+        <p>&copy; 2026 Bloom & Billow Events</p>
+    </footer>
+
+    <script>
+        function openBooking() {
+    document.getElementById("bookingModal").style.display = "block";
+    document.getElementById("formSection").style.display = "block";
+    document.getElementById("successMessage").style.display = "none";
+}
+
+function closeBooking() {
+    document.getElementById("bookingModal").style.display = "none";
+}
+
+function handleFormSubmit(event) {
+    event.preventDefault(); // This keeps the page from refreshing
+    
+    // Hide form, show success
+    document.getElementById("formSection").style.display = "none";
+    document.getElementById("successMessage").style.display = "block";
+    
+    console.log("Form successfully submitted!");
+}
+
+// Close if user clicks outside of the box
+window.onclick = function(event) {
+    let modal = document.getElementById("bookingModal");
+    if (event.target == modal) {
+        closeBooking();
+    }
+}
+</script>
+</body>
+</html>
